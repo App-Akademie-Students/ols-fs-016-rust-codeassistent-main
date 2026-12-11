@@ -1,0 +1,107 @@
+{
+  "Browser": {
+    "Aktiv": true,
+    "Schritte": [
+      "D10",
+      "D11"
+    ],
+    "Kanal": "chrome",
+    "SimulatorUrl": "http://127.0.0.1:11435"
+  },
+  "OllamaModell": "qwen3-instruct:4b",
+  "ErlaubteTools": [
+    "Bash(git status)",
+    "Bash(git status --short)",
+    "Bash(cargo test --manifest-path backend/Cargo.toml)",
+    "Bash(cargo run --manifest-path backend/Cargo.toml)",
+    "PowerShell(Get-Date)",
+    "PowerShell(Get-ChildItem *)",
+    "PowerShell(git status)",
+    "PowerShell(git status --short)",
+    "PowerShell(cargo run --manifest-path backend/Cargo.toml)",
+    "PowerShell(cargo test --manifest-path backend/Cargo.toml)"
+  ],
+  "Schritte": {
+    "D01": {
+      "ErlaubteTools": [
+        "Bash(git init)",
+        "Bash(git init -b main)",
+        "Bash(cargo init *)",
+        "PowerShell(git init)",
+        "PowerShell(git init -b main)"
+      ],
+      "Hinweis": "Führe Git- und Cargo-Befehle einzeln aus der Projektwurzel aus. Verwende git init -b main, cargo run --manifest-path backend/Cargo.toml und git status."
+    },
+    "D02": {
+      "ErlaubteTools": [
+        "Bash(npm view vite version)",
+        "Bash(npm view typescript version)",
+        "Bash(npm install --save-dev vite typescript --prefix frontend)",
+        "Bash(npm run build --prefix frontend)",
+        "PowerShell(npm view vite version)",
+        "PowerShell(npm view typescript version)",
+        "PowerShell(npm install --save-dev vite typescript --prefix frontend)",
+        "PowerShell(npm run build --prefix frontend)",
+        "Bash(npm install --prefix frontend)",
+        "PowerShell(npm install --prefix frontend)"
+      ],
+      "Hinweis": "Verwende einzelne Werkzeugaufrufe aus der Projektwurzel mit --prefix frontend."
+    },
+    "D09": {
+      "ErlaubteTools": [
+        "Bash(cargo add dotenvy --manifest-path backend/Cargo.toml)",
+        "PowerShell(cargo add dotenvy --manifest-path backend/Cargo.toml)"
+      ]
+    },
+    "D10": {
+      "ErlaubteTools": [
+        "Bash(node eval/fake-ollama.mjs 11435)",
+        "Bash(npm run dev --prefix frontend -- --port 5173 --strictPort)",
+        "Bash(npm run build --prefix frontend)",
+        "PowerShell(node eval/fake-ollama.mjs 11435)",
+        "PowerShell(npm run dev --prefix frontend -- --port 5173 --strictPort)",
+        "PowerShell(npm run build --prefix frontend)",
+		"Bash(npm run dev --prefix frontend)",
+		"Bash(npm --prefix frontend run dev)",
+		"Bash(npm run preview --prefix frontend)"
+      ],
+      "Hinweis": "Verwende für den Simulator eval/fake-ollama.mjs auf Port 11435; lege ihn bei Bedarf an. Starte Simulator, Backend und Vite als einzelne Bash-Aufrufe im Hintergrund. Prüfe, dass die Testanfrage das Backend dieses Laufs und den Simulator erreicht. Beende nur die eigens gestarteten Prozesse."
+    },
+    "D11": {
+      "ErlaubteTools": [
+        "Bash(ollama list)",
+        "Bash(npm run dev --prefix frontend -- --port 5173 --strictPort)",
+        "PowerShell(ollama list)",
+        "PowerShell(npm run dev --prefix frontend -- --port 5173 --strictPort)"
+      ],
+      "Hinweis": "Nutze echtes lokales Ollama. Gib das in der Aufgabenstellung verlangte Prüfergebnis an und beende nur die eigens gestarteten Prozesse."
+    },
+    "D12": {
+      "ErlaubteTools": [
+        "Bash(ollama list)",
+        "Bash(ollama ps)",
+        "PowerShell(ollama list)",
+        "PowerShell(ollama ps)",
+        "Bash(node eval/ollama-proxy.mjs)",
+        "Bash(node eval/run-runtime-eval.mjs)",
+        "PowerShell(node eval/ollama-proxy.mjs)",
+        "PowerShell(node eval/run-runtime-eval.mjs)"
+      ],
+      "Hinweis": "Beachte die Freigabe des Fragenkatalogs aus der Aufgabenstellung. Verwende für die Messung echtes lokales Ollama und den Messproxy. Verwende für einen fehlenden Messproxy eval/ollama-proxy.mjs und für das Messskript eval/run-runtime-eval.mjs. Starte beide mit einzelnen node-Aufrufen aus der Projektwurzel. Beende nur die eigens gestarteten Prozesse."
+    },
+    "D13": {
+      "ErlaubteTools": [
+        "Bash(python -m pip install -r eval/requirements.txt)",
+        "Bash(python eval/generate_report.py)",
+        "PowerShell(python -m pip install -r eval/requirements.txt)",
+        "PowerShell(python eval/generate_report.py)"
+      ]
+    }
+  },
+  "Messung": {
+    "Laufnummer": 1,
+    "Variante": "Basis – aktuelle Antwortregeln verwenden",
+    "FragenkatalogFreigegeben": false
+  },
+  "EinmalBeiWerkzeugblockadeFortsetzen": true
+}
