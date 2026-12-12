@@ -43,7 +43,9 @@
         "PowerShell(npm install --save-dev vite typescript --prefix frontend)",
         "PowerShell(npm run build --prefix frontend)",
         "Bash(npm install --prefix frontend)",
-        "PowerShell(npm install --prefix frontend)"
+        "PowerShell(npm install --prefix frontend)",
+        "Bash(npm install --prefix frontend --save-dev vite typescript)",
+        "PowerShell(npm install --prefix frontend --save-dev vite typescript)"
       ],
       "Hinweis": "Verwende einzelne Werkzeugaufrufe aus der Projektwurzel mit --prefix frontend."
     },
@@ -61,20 +63,20 @@
         "PowerShell(node eval/fake-ollama.mjs 11435)",
         "PowerShell(npm run dev --prefix frontend -- --port 5173 --strictPort)",
         "PowerShell(npm run build --prefix frontend)",
-		"Bash(npm run dev --prefix frontend)",
-		"Bash(npm --prefix frontend run dev)",
-		"Bash(npm run preview --prefix frontend)"
+        "Bash(npm run dev --prefix frontend -- --port 5180 --strictPort --host 127.0.0.1)",
+        "Bash(node eval/fake-ollama.mjs)"
       ],
-      "Hinweis": "Verwende für den Simulator eval/fake-ollama.mjs auf Port 11435; lege ihn bei Bedarf an. Starte Simulator, Backend und Vite als einzelne Bash-Aufrufe im Hintergrund. Prüfe, dass die Testanfrage das Backend dieses Laufs und den Simulator erreicht. Beende nur die eigens gestarteten Prozesse."
+      "Hinweis": "Verwende für den Simulator eval/fake-ollama.mjs auf Port 11435; lege ihn bei Bedarf an. Starte Simulator, Backend und Vite als einzelne Bash-Aufrufe im Hintergrund. Prüfe, dass die Testanfrage das Backend dieses Laufs und den Simulator erreicht. Beende nur die eigens gestarteten Prozesse. Für Vite auf Port 5180 verwende exakt npm run dev --prefix frontend -- --port 5180 --strictPort --host 127.0.0.1 und öffne im Browsertest http://127.0.0.1:5180. Falls der Simulator Port 11435 als Standard verwendet, kannst du ihn aus der Projektwurzel mit node eval/fake-ollama.mjs über Bash starten."
     },
     "D11": {
       "ErlaubteTools": [
         "Bash(ollama list)",
         "Bash(npm run dev --prefix frontend -- --port 5173 --strictPort)",
         "PowerShell(ollama list)",
-        "PowerShell(npm run dev --prefix frontend -- --port 5173 --strictPort)"
+        "PowerShell(npm run dev --prefix frontend -- --port 5173 --strictPort)",
+        "Bash(npm run dev --prefix frontend -- --port 5180 --strictPort --host 127.0.0.1)"
       ],
-      "Hinweis": "Nutze echtes lokales Ollama. Gib das in der Aufgabenstellung verlangte Prüfergebnis an und beende nur die eigens gestarteten Prozesse."
+      "Hinweis": "Nutze echtes lokales Ollama. Gib das in der Aufgabenstellung verlangte Prüfergebnis an und beende nur die eigens gestarteten Prozesse. Für Vite auf Port 5180 verwende exakt npm run dev --prefix frontend -- --port 5180 --strictPort --host 127.0.0.1 und öffne im Browsertest http://127.0.0.1:5180."
     },
     "D12": {
       "ErlaubteTools": [
@@ -87,21 +89,28 @@
         "PowerShell(node eval/ollama-proxy.mjs)",
         "PowerShell(node eval/run-runtime-eval.mjs)"
       ],
-      "Hinweis": "Beachte die Freigabe des Fragenkatalogs aus der Aufgabenstellung. Verwende für die Messung echtes lokales Ollama und den Messproxy. Verwende für einen fehlenden Messproxy eval/ollama-proxy.mjs und für das Messskript eval/run-runtime-eval.mjs. Starte beide mit einzelnen node-Aufrufen aus der Projektwurzel. Beende nur die eigens gestarteten Prozesse."
+      "Hinweis": "Die Freigabe gilt für den bereits geprüften, vollständigen Katalog in eval/questions.json. Wenn der Katalog fehlt, unvollständig ist oder Fragen, Quellen-IDs oder Prüfkriterien geändert werden, zeige ihn zur Freigabe vor und warte. Miss nur den konfigurierten Lauf: fünf Fragen je dreimal unverändert an POST /api/ask mit echtem lokalem Ollama, dem konfigurierten Modell und den vorhandenen Antwortregeln. Übermittle nur die Frage. Nutze eval/ollama-proxy.mjs für die Tokenmessung und eval/run-runtime-eval.mjs für die Messreihe. Starte beide mit einzelnen node-Aufrufen aus der Projektwurzel und beende nur selbst gestartete Prozesse. Speichere Einzelmessungen und Zusammenfassung ausschließlich in der Markdown-Datei für den konfigurierten Lauf (Lauf 1: eval/runtime-evaluation.md; weitere Läufe: eval/runtime-evaluation-laufN.md). Diese Vorgaben zu Laufanzahl und Ausgabeformat gelten auch bei abweichenden Angaben in einer älteren D12-Vorlage. Erfasse Quellen und fachliche Richtigkeit getrennt. Aktualisiere die D12-Zeile in eval/dev-evaluation.md und lies sie zurück."
     },
     "D13": {
       "ErlaubteTools": [
         "Bash(python -m pip install -r eval/requirements.txt)",
         "Bash(python eval/generate_report.py)",
         "PowerShell(python -m pip install -r eval/requirements.txt)",
-        "PowerShell(python eval/generate_report.py)"
-      ]
+        "PowerShell(python eval/generate_report.py)",
+        "Bash(python eval/build-report.py)",
+        "Bash(python -m pip show plotly)",
+        "Bash(python -m pip install plotly)",
+        "PowerShell(python eval/build-report.py)",
+        "PowerShell(python -m pip show plotly)",
+        "PowerShell(python -m pip install plotly)"
+      ],
+      "Hinweis": "Verwende aus der Projektwurzel für das Reportskript einheitlich eval/build-report.py und führe exakt python eval/build-report.py aus. Ist Plotly nicht installiert, verwende python -m pip install plotly oder bei vorhandener eval/requirements.txt python -m pip install -r eval/requirements.txt. Verwende für die Prüfung bei Bedarf python -m pip show plotly. Prüfe anschließend eval/report.html und aktualisiere die vorhandene D13-Zeile in eval/dev-evaluation.md."
     }
   },
   "Messung": {
     "Laufnummer": 1,
     "Variante": "Basis – aktuelle Antwortregeln verwenden",
-    "FragenkatalogFreigegeben": false
+    "FragenkatalogFreigegeben": true
   },
   "EinmalBeiWerkzeugblockadeFortsetzen": true
 }
